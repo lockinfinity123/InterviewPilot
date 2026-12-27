@@ -1,0 +1,50 @@
+# ---- Secrets and local data (never commit) ----
+keys.env
+*.env
+.env
+.env.*
+Data/
+portable.flag
+settings.json
+profiles.json
+*.log
+*.trx
+*.snk
+
+# ---- Build output ----
+bin/
+obj/
+[pP]ublish/
+*_wpftmp.csproj
+*.pdb
+*.cache
+
+# ---- Published portable folders (contain Data/ and keys.env) ----
+InterviewPilot-Gemini-win-x64/
+InterviewPilot-Compact-win-x64/
+InterviewPilot-*-win-x64/
+AiChat-Gemini-win-x64/
+AiChat-Compact-win-x64/
+AiChat-*-win-x64/
+Portable/
+
+# ---- IDE / editor ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# ---- AI tool folders ----
+.freebuff/
+.cloud-attachments/
+
+# ---- OS files ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Unrelated local projects ----
+android-scroll-tap-magisk/
+app-scroll-tap-magisk-v1.0.0.zip

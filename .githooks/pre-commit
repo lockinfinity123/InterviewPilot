@@ -1,0 +1,42 @@
+#!/bin/sh
+# Blocks secrets and private data from entering the public repository.
+# Enable once per clone with:  git config core.hooksPath .githooks
+
+fail=0
+blocked_paths="(^|/)(keys\.env|[^/]*\.env|settings\.json|profiles\.json|portable\.flag|Data/|\.freebuff/|\.cloud-attachments/|android-scroll-tap-magisk/|InterviewPilot-[^/]*-win-x64/|bin/|obj/)"
+
+# 1. Blocked file names and folders.
+for f in $(git diff --cached --name-only --diff-filter=ACMR); do
+  if echo "$f" | grep -Eq "$blocked_paths"; then
+    echo "BLOCKED: private or generated file is staged: $f" >&2
+    fail=1
+  fi
+done
+
+# 2. Secret patterns in staged content (added lines only).
+added=$(git diff --cached -U0 --diff-filter=ACMR | grep '^+' | grep -v '^+++')
+check() {
+  name="$1"; pattern="$2"
+  if echo "$added" | grep -Eq -e "$pattern"; then
+    echo "BLOCKED: possible $name found in staged changes." >&2
+    echo "$added" | grep -En -e "$pattern" | head -5 >&2
+    fail=1
+  fi
+}
+check "Google API key"        'AIza[0-9A-Za-z_-]{30,}'
+check "OpenAI API key"        'sk-(proj-|svcacct-)?[0-9A-Za-z_-]{30,}'
+check "Anthropic API key"     'sk-ant-[0-9A-Za-z_-]{20,}'
+check "GitHub token"          'gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{30,}'
+check "Slack token"           'xox[baprs]-[0-9A-Za-z-]{10,}'
+check "AWS access key"        'AKIA[0-9A-Z]{16}'
+check "Azure storage key"     'AccountKey=[0-9A-Za-z+/=]{30,}'
+check "private key block"     '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+check "hard-coded user path"  '[A-Za-z]:\\+Users\\+[A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+/'
+check "hard-coded Azure key"  '(AzureSpeechKey|AzureKey|azure[_-]?key)[^A-Za-z0-9]{1,6}[0-9a-f]{32}'
+
+if [ "$fail" -ne 0 ]; then
+  echo "" >&2
+  echo "Commit stopped. Remove the secret or private file, then commit again." >&2
+  echo "If it is a false alarm, add the line to .githooks/pre-commit or use git commit --no-verify." >&2
+  exit 1
+fi

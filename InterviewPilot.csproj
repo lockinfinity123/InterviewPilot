@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>InterviewPilot</AssemblyName>
+    <RootNamespace>InterviewPilot</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\InterviewPilot.ico</ApplicationIcon>
+    <Authors>InterviewPilot</Authors>
+    <Description>Standalone Windows 11 voice support assistant using WASAPI loopback, Azure Speech, and local Markdown FAQs.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CognitiveServices.Speech" Version="1.53.1" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\InterviewPilot.ico" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="SampleFaqs\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="mic-bridge.js" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

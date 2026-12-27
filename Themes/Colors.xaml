@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Core palette -->
+    <SolidColorBrush x:Key="PageBackground" Color="#10131B" />
+    <SolidColorBrush x:Key="BgPrimary" Color="#10131B" />
+    <SolidColorBrush x:Key="BgSecondary" Color="#161B24" />
+    <SolidColorBrush x:Key="CardBackground" Color="#1A202C" />
+    <SolidColorBrush x:Key="BgCard" Color="#1A202C" />
+    <SolidColorBrush x:Key="BgInput" Color="#202632" />
+    <SolidColorBrush x:Key="BorderColor" Color="#2C3442" />
+    <SolidColorBrush x:Key="BorderSoft" Color="#232A36" />
+
+    <SolidColorBrush x:Key="Accent" Color="#3B82F6" />
+    <SolidColorBrush x:Key="AccentHover" Color="#4B8FF7" />
+    <SolidColorBrush x:Key="AccentPressed" Color="#2F6FE0" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#1B2A41" />
+    <SolidColorBrush x:Key="AccentBorder" Color="#2B4C7E" />
+
+    <SolidColorBrush x:Key="Ink" Color="#F3F6FC" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#F3F6FC" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#9BA8BD" />
+    <SolidColorBrush x:Key="MutedInk" Color="#9BA8BD" />
+    <SolidColorBrush x:Key="SubtleInk" Color="#64748B" />
+    <SolidColorBrush x:Key="TextMuted" Color="#64748B" />
+
+    <SolidColorBrush x:Key="Success" Color="#22C55E" />
+    <SolidColorBrush x:Key="Danger" Color="#EF4444" />
+    <SolidColorBrush x:Key="DangerSoft" Color="#2B1619" />
+    <SolidColorBrush x:Key="DangerText" Color="#F87171" />
+    <SolidColorBrush x:Key="Warning" Color="#F59E0B" />
+    <SolidColorBrush x:Key="WarningSoft" Color="#2B2113" />
+    <SolidColorBrush x:Key="WarningText" Color="#FBBF24" />
+    <SolidColorBrush x:Key="SuccessSoft" Color="#13281D" />
+
+    <!-- Legacy aliases still used by the code-behind -->
+    <SolidColorBrush x:Key="Line" Color="#2C3442" />
+    <SolidColorBrush x:Key="AccentDark" Color="#93C5FD" />
+    <SolidColorBrush x:Key="SoftAccent" Color="#1B2A41" />
+    <SolidColorBrush x:Key="SoftWarning" Color="#2B2113" />
+    <SolidColorBrush x:Key="SoftDanger" Color="#2B1619" />
+    <SolidColorBrush x:Key="SoftSuccess" Color="#13281D" />
+    <SolidColorBrush x:Key="HoverOverlay" Color="#FFFFFF" />
+</ResourceDictionary>
