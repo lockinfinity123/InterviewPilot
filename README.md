@@ -22,16 +22,14 @@ git clone https://github.com/lockinfinity123/InterviewPilot.git
 | 🛡️ **Capture shield** | Windows hides both windows from supported screen capture, screen share, and screen recording. |
 | 🗣️ **Speaks for you** | Optional voice replies over Azure Speech, or route the reply into a call as a virtual microphone. |
 | 🧠 **Works like a person** | Waits for the question to end, ignores interviewer filler lines ("hello", "okay", "can you tell me…"), and answers only real questions. |
-| 🔑 **Your keys, your machine** | Gemini, OpenAI, and Claude are all supported. Keys stay in a local `settings.json`, never in profiles or logs. |
+| 🔑 **Your keys, your machine** | Gemini, OpenAI, and Claude are all supported. Keys are encrypted with Windows DPAPI and stay on your PC, never in profiles or logs. |
 | 🎨 **Built for Windows** | Native WPF with a sharp dark UI, custom chrome, sharp ClearType text, and a system tray icon. |
 
 ## Demo
 
-> Add a short GIF here (15–20 seconds) of a question arriving and the answer streaming in the teleprompter. A GIF is the single best thing for stars.
+![InterviewPilot demo: a question arrives and the answer streams into the teleprompter](screenshots/demo.gif)
 
-```
-screenshots/demo.gif
-```
+A question arrives, the AI answer streams into both the transcript and the teleprompter, and the next question is answered the same way. The GIF uses the real app UI with sample interview questions and no microphone or API calls.
 
 ## How it works
 
@@ -60,14 +58,14 @@ Call / meeting audio  ──►  WASAPI loopback  ──►  Azure Speech (text)
 
 ## Quick start
 
-1. Download the latest release and run `InterviewPilot.exe`. No installer is needed.
+1. [Download the latest release](https://github.com/lockinfinity123/InterviewPilot/releases/latest), unzip it, and run `InterviewPilot.exe`. No installer and no .NET install are needed.
 2. Open the **Settings** tab.
 3. In **AI Provider**, pick a provider, paste its API key, and click **Load models**. Pick a model and click **Save**.
 4. Optionally add your Azure Speech key and region in **Voice & Speech**.
 5. Open the **Live** tab, pick the **Capture** device (the speakers that play the call audio), then click **Start Listening**.
 6. The teleprompter shows each question and the AI answer as it streams.
 
-Keys are saved in `settings.json` under `%APPDATA%\InterviewPilot` (an older AiChat install keeps its data in `%APPDATA%\AiChat`; copy that folder to keep your settings), or under `Data\` for portable builds. **Do not commit this file.** Environment variables also work as a fallback: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`.
+Keys are saved in `settings.json` under `%APPDATA%\InterviewPilot` (an older AiChat install keeps its data in `%APPDATA%\AiChat`; copy that folder to keep your settings), or under `Data\` for portable builds. **Do not commit this file.** API keys are encrypted with Windows DPAPI in current-user scope before they are written, so the file holds `dpapi:...` values and only your Windows user on this PC can decrypt them. A settings file copied to another PC or user cannot be decrypted; enter the keys again there. Older plain-text keys are read once and encrypted on the next save. Environment variables also work as a fallback: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`.
 
 ## Features
 
@@ -159,6 +157,7 @@ Portable builds read `portable.flag`, `keys.env`, and the `Data` folder next to 
 
 ```
 Assets/                   App icon
+screenshots/              Demo GIF
 Models/                   Settings, profiles, transcript entries
 Services/                 Audio capture, speech, AI providers, turn logic, bridge
 Themes/                   Dark UI resource dictionaries
@@ -179,6 +178,7 @@ This is a public repository. Keys and personal data must never be committed.
 git config core.hooksPath .githooks
 ```
 
+- API keys in `settings.json` are encrypted with Windows DPAPI (current-user scope). `profiles.json` never stores keys.
 - The app sends audio transcripts to the AI provider and Azure Speech that you configure. It has no analytics and no backend of its own. Nothing is stored on a server by this project.
 
 ## Troubleshooting

@@ -1,8 +1,9 @@
 namespace InterviewPilot.Models;
 
 /// <summary>
-/// User preferences. API keys entered in the AI Settings tab are saved here
-/// in the local settings file. Environment variables are still read as a fallback.
+/// User preferences. API keys entered in the AI Settings tab are saved in the local
+/// settings file, encrypted with Windows DPAPI (current user). Environment variables
+/// are still read as a fallback.
 /// </summary>
 public sealed class AppSettings
 {
