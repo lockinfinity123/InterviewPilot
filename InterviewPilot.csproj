@@ -33,7 +33,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\InterviewPilot.ico" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Embedded in the assembly so the window and tray icons work in the single-file release. -->
+    <Resource Include="Assets\InterviewPilot.ico" />
     <None Update="SampleFaqs\**\*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="README.md" CopyToOutputDirectory="PreserveNewest" />
     <None Update="mic-bridge.js" CopyToOutputDirectory="PreserveNewest" />

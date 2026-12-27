@@ -117,12 +117,16 @@ public partial class MainWindow : Window
         _trayIcon.DoubleClick += (_, _) => RestoreMainWindow();
         try
         {
-            var iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "InterviewPilot.ico");
-            if (System.IO.File.Exists(iconPath)) _trayIcon.Icon = new System.Drawing.Icon(iconPath);
+            // The icon is embedded in the assembly, so it also works in the single-file release.
+            var iconStream = Application.GetResourceStream(new Uri("Assets/InterviewPilot.ico", UriKind.Relative))?.Stream;
+            if (iconStream is not null)
+            {
+                using (iconStream) _trayIcon.Icon = new System.Drawing.Icon(iconStream);
+            }
         }
         catch
         {
-            // Keep the default tray icon if the file cannot be loaded.
+            // Keep the default tray icon if the icon cannot be loaded.
         }
     }
 
